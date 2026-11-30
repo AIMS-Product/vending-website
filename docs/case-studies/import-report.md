@@ -1,14 +1,14 @@
 # Case study import
 
-Mode: write
-Rows: 25
+Mode: dry-run
+Rows: 28
 
 Every row is imported as a **draft**. Revenue figures are self-reported
 by members and have not been audited — check each story before publishing.
 
 ## Needs review before publish
 
-### `andy-consulman` — Andy Consulman
+### `andy-consulman` — Andy Kunselman
 
 - Name spelling 'Andy Consulman' is a phonetic auto-caption spelling and is not confirmed - verify against the video before publishing.
 - The closing quote was also the pull quote, so the duplicate blockquote was removed from the story body. Consider adding a different verbatim quote to that section.
@@ -18,9 +18,24 @@ by members and have not been audited — check each story before publishing.
 - The transcript's auto-caption misspells his surname as 'Colloj'; corrected to Kolodziej per instruction.
 - The transcript itself mis-transcribes the monthly revenue figure as '$12,000' in Anthony's own line, but Mike Hoffman immediately confirms 'you did 102 grand' and the video title states $102K/month, so $102,000 is used as the sourced figure.
 
+### `david-10k-per-month-side-business` — David
+
+- The YouTube caption track for this video reads as machine-translated English, so quotes are lightly cleaned up from the captions. Check them against the audio before treating them as verbatim.
+- Surname is unclear in captions ("David Abel" and "David Appel"), so the page uses "David" only, as in the request.
+- Florida comes from his mention of a local association that "covers several counties here in Florida"; city not stated.
+- icp-young-professional is a judgment call (first business, full-time job, no family details given); swap if wrong.
+- Joined around October 2023; time to the ~$10.5K figure is not stated precisely, so months_to_result is null.
+
 ### `dj-50k-per-month` — DJ
 
 - Location count stated as 'I want to say it's like 17 or 18' - DJ's own estimate, not exact; low end (17) used per range rule.
+
+### `erik-and-angelina` — Erik & Angelina
+
+- The YouTube caption track for this video reads as machine-translated English, so quotes are lightly cleaned up from the captions. Check them against the audio before treating them as verbatim.
+- Names spelled as in the request (Erik & Angelina); captions say "Eric" and "Angelino". No surnames given.
+- "Just over $10,000" is May revenue as stated; $15K-$20K is their projection, not a result.
+- months_to_result 12 = joined end of June, ~$10K by the following May ("a little over a year" in the program).
 
 ### `evan-tomahong` — Evan Tomahong
 
@@ -65,7 +80,7 @@ by members and have not been audited — check each story before publishing.
 - Exact join date is a hedge from John himself ('maybe August 2024') — not stated as certain.
 - The closing quote was also the pull quote, so the duplicate blockquote was removed from the story body. Consider adding a different verbatim quote to that section.
 
-### `john-real-estate-agent` — John
+### `john-real-estate-agent` — John Newcombe
 
 - Surname was spoken phonetically as 'Nukem' in the transcript and video credits but is unconfirmed — per instructions, using only 'John' and not printing that surname.
 - Transcript is auto-generated; verify all dollar figures against the video before publishing.
@@ -95,7 +110,7 @@ by members and have not been audited — check each story before publishing.
 - Her market is described only as hot-climate ('it's still hot here'), likely AZ or a similar region — not confirmed, so no location/market claim was added to the body.
 - months_to_result (10) is calculated from her own stated start date (January 1) and interview date (November 1st), not a number she stated directly.
 
-### `mallerie-rouch` — Mallerie Rouch
+### `mallerie-rouch` — Mallorie Rauch
 
 - Name spelling 'Mallerie Rouch' is a phonetic rendering from auto-generated captions and is unconfirmed — verify before publish.
 - months_to_result left null: the transcript gives per-location install months but no single explicit 'X months since joining' statement.
@@ -133,46 +148,56 @@ by members and have not been audited — check each story before publishing.
 
 - The $90K figure is an in-month, on-track projection stated during filming ('we're on track this month to hit 90,000'), not a closed/final month total — verify before publish.
 
-### `tom-canarino` — Tom Canarino
+### `tom-canarino` — Tom Canterino
 
 - Name spelling 'Tom Canarino' is a phonetic rendering from auto-generated captions and is unconfirmed — verify before publish.
 - The $18K/month hotel figure is derived from Tom's stated day-rate range ($500-700/day in the slow season, over 1,000+/day on launch weekends); he never states an $18K monthly total directly — verify.
 - months_to_result and location_count left null: the transcript gives a 60-day timeline for his first locations and roughly a year for the headline hotel deal, but no single overall figure or total location count is stated.
 - The closing quote was also the pull quote, so the duplicate blockquote was removed from the story body. Consider adding a different verbatim quote to that section.
 
-### `tyrone-lewis` — Tyrone Lewis
+### `tyrone-lewis` — Thyrone Lewis
 
 - "Tyrone Lewis" is a phonetic spelling from auto-generated captions and is not confirmed — verify the name spelling before publishing.
 - Transcript is auto-generated; verify all dollar figures against the video before publishing.
 - "Time to First Location" (4 months) is calculated from his stated join month (August) and first-install month (mid-December), not a number he stated directly himself.
 - He mentioned a projected $15,000/month with a new install, but did not give a machine count for this route — machine_count left null.
 
+### `zach-mingo` — Zach Mingo
+
+- The YouTube caption track for this video reads as machine-translated English, so quotes are lightly cleaned up from the captions. Check them against the audio before treating them as verbatim.
+- $180K/month is the pace he stated for April 2026 ("on a 31-day schedule"), recorded around May 2026, not an audited figure. The video title's "$2 million" is that pace annualized.
+- City is not named in the interview (downtown, heavy January snow). The Greystar property name is left out of the copy.
+- months_to_result 23 = joined May 2024, $180K pace by April 2026.
+
 ## All rows
 
-| Slug                      | Member                  | Video         | Monthly revenue | Tags                                                              |
-| ------------------------- | ----------------------- | ------------- | --------------- | ----------------------------------------------------------------- |
-| `andy-consulman`          | Andy Consulman          | `AqGrp4cw9Is` | $10,000         | career-change, first-location, scaling                            |
-| `anthony-kolodziej`       | Anthony Kolodziej       | `fsRX7K_Hg08` | $102,000        | career-change, laid-off, scaling, family-business                 |
-| `dj-50k-per-month`        | DJ                      | `6DKjZDolLhk` | $50,000         | career-change, family-business, scaling, route-acquisition        |
-| `evan-tomahong`           | Evan Tomahong           | `JKtCeSu6s48` | $7,000          | career-change, no-experience, first-location                      |
-| `graham-and-katie-parker` | Graham and Katie Parker | `heSbv_uG734` | $36,000         | couple, family-business, scaling, part-time                       |
-| `jason-500-machines`      | Jason                   | `cGoI8lUHhh0` | —               | career-change, scaling, route-acquisition, couple                 |
-| `javier-zeder`            | Javier Zeder            | `GO6C25-1mf8` | $8,500          | first-location, part-time, scaling                                |
-| `jesse-lee`               | Jesse Lee               | `MmVigkdyzL4` | —               | career-change, route-acquisition, first-location                  |
-| `joe-retiree-route`       | Joe                     | `gvvz2nMax0w` | $5,500          | retiree, scaling                                                  |
-| `john-and-lauren-sanchez` | John and Lauren Sanchez | `io0UBay3XtU` | —               | couple, family-business, part-time                                |
-| `john-real-estate-agent`  | John                    | `E-J7CvK4MNM` | $21,000         | career-change, scaling, first-location                            |
-| `kyle-40k-per-month`      | Kyle                    | `HHMaPdTKECs` | $35,000         | laid-off, scaling, part-time                                      |
-| `lane-200k-per-year`      | Lane                    | `EyFph0g1z6U` | —               | no-experience, career-change, family-business, part-time, scaling |
-| `madison-6-locations`     | Madison                 | `5y5geBPe3mM` | $10,000         | part-time, scaling                                                |
-| `mallerie-rouch`          | Mallerie Rouch          | `io1Jkei-yFs` | $4,000          | couple, family-business, part-time                                |
-| `manuel-duval`            | Manuel Duval            | `-PO--G7fRq4` | $10,500         | part-time, scaling                                                |
-| `matt-dix`                | Matt Dix                | `VrZ-d378Ofo` | $20,000         | career-change, family-business, full-time, scaling                |
-| `matt-morrison`           | Matt Morrison           | `tfjgFj0BLgI` | $43,000         | part-time, scaling                                                |
-| `michael-d-600k-per-year` | Michael D               | `U7KKbZHqBvg` | —               | no-experience, career-change, family-business, scaling            |
-| `musa-sadi`               | Musa Sadi               | `kb8ryBm6g9k` | $41,000         | career-change, scaling, route-acquisition                         |
-| `sandy-and-joe`           | Sandy & Joe             | `IxLBMQH7iYY` | —               | family-business, part-time                                        |
-| `shan-25k-per-month`      | Shan                    | `yP4Y_BBAvq4` | $22,000         | no-experience, scaling, couple                                    |
-| `tim-barnes`              | Tim Barnes              | `sGgnnwa2ySs` | $90,000         | scaling, full-time, career-change                                 |
-| `tom-canarino`            | Tom Canarino            | `8ih4aTXaot8` | $15,000         | scaling, route-acquisition, part-time                             |
-| `tyrone-lewis`            | Tyrone Lewis            | `co01wsvxJw8` | $12,000         | career-change, no-experience, scaling                             |
+| Slug                                | Member                  | Video         | Monthly revenue | Tags                                                                                                                                                                                                                                                                                                                                   |
+| ----------------------------------- | ----------------------- | ------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `andy-consulman`                    | Andy Kunselman          | `AqGrp4cw9Is` | $10,000         | career-change, first-location, scaling, from-corporate, quit-the-job, with-a-business-partner, burned-out, full-time, objection-price, objection-spouse, objection-status-quo, objection-trust, icp-entrepreneur, icp-leaving-w2                                                                                                       |
+| `anthony-kolodziej`                 | Anthony Kolodziej       | `fsRX7K_Hg08` | $102,000        | career-change, laid-off, scaling, from-corporate, from-sales, from-real-estate, between-jobs, built-solo, raising-kids, sole-breadwinner, layoff-or-ai-hedge, objection-implementation, objection-roi, objection-spouse, objection-price, objection-trust, icp-leaving-w2, icp-laid-off                                                |
+| `david-10k-per-month-side-business` | David                   | `NXVTJ77xcmM` | $10,500         | kept-the-day-job, part-time, built-solo, no-experience, from-corporate, icp-young-professional, objection-implementation, objection-price, objection-roi, objection-timing                                                                                                                                                             |
+| `dj-50k-per-month`                  | DJ                      | `6DKjZDolLhk` | $50,000         | career-change, family-business, scaling, from-finance, from-food-hospitality, kept-the-day-job, after-a-failed-business, objection-diy, objection-price, objection-spouse, icp-laid-off, icp-entrepreneur                                                                                                                              |
+| `erik-and-angelina`                 | Erik & Angelina         | `0vZjvyt9tZA` | $10,000         | couple, with-spouse, laid-off, icp-laid-off, layoff-or-ai-hedge, career-change, from-corporate, no-experience, full-time, scaling, objection-diy, objection-spouse, objection-status-quo, objection-implementation                                                                                                                     |
+| `evan-tomahong`                     | Evan Tomahong           | `JKtCeSu6s48` | $7,000          | career-change, no-experience, first-location, from-finance, from-corporate, between-jobs, built-solo, objection-need-fit, objection-status-quo, icp-leaving-w2, icp-young-professional                                                                                                                                                 |
+| `graham-and-katie-parker`           | Graham and Katie Parker | `heSbv_uG734` | $36,000         | couple, family-business, scaling, part-time, from-sales, from-corporate, kept-the-day-job, stay-at-home-parent, with-spouse, with-their-kids, raising-kids, after-a-failed-business, money-was-tight, layoff-or-ai-hedge, objection-trust, objection-implementation, objection-price, objection-spouse, icp-family-biz, icp-leaving-w2 |
+| `jason-500-machines`                | Jason                   | `cGoI8lUHhh0` | —               | career-change, scaling, route-acquisition, couple, from-corporate, kept-the-day-job, quit-the-job, with-spouse, burned-out, objection-spouse, objection-status-quo, icp-leaving-w2, icp-entrepreneur                                                                                                                                   |
+| `javier-zeder`                      | Javier Zeder            | `GO6C25-1mf8` | $8,500          | first-location, part-time, kept-the-day-job, built-solo, recent-grad, objection-need-fit, icp-young-professional, icp-entrepreneur                                                                                                                                                                                                     |
+| `jesse-lee`                         | Jesse Lee               | `MmVigkdyzL4` | —               | career-change, route-acquisition, first-location, from-food-hospitality, from-trades, already-self-employed, built-solo, after-a-failed-business, objection-price, objection-implementation, icp-blue-collar                                                                                                                           |
+| `joe-retiree-route`                 | Joe                     | `gvvz2nMax0w` | $5,500          | retiree, scaling, from-sales, built-solo, started-after-50, burned-out, after-a-failed-business, objection-implementation, icp-retired                                                                                                                                                                                                 |
+| `john-and-lauren-sanchez`           | John and Lauren Sanchez | `io0UBay3XtU` | —               | couple, family-business, part-time, from-fitness, from-real-estate, from-sales, kept-the-day-job, stay-at-home-parent, with-spouse, raising-kids, after-a-big-move, money-was-tight, objection-spouse, objection-timing, objection-implementation, icp-family-biz, icp-entrepreneur, icp-stay-at-home-parent                           |
+| `john-real-estate-agent`            | John Newcombe           | `E-J7CvK4MNM` | $21,000         | career-change, scaling, first-location, from-real-estate, already-self-employed, built-solo, started-after-50, money-was-tight, objection-roi, objection-timing, objection-implementation, icp-investor, icp-entrepreneur                                                                                                              |
+| `kyle-40k-per-month`                | Kyle                    | `HHMaPdTKECs` | $35,000         | laid-off, scaling, part-time, from-sales, from-fitness, between-jobs, already-self-employed, built-solo, objection-price, objection-spouse, objection-implementation, icp-leaving-w2, icp-serial-entrepreneur                                                                                                                          |
+| `lane-200k-per-year`                | Lane                    | `EyFph0g1z6U` | —               | no-experience, career-change, family-business, part-time, scaling, from-trades, kept-the-day-job, with-spouse, raising-kids, burned-out, money-was-tight, objection-need-fit, icp-blue-collar                                                                                                                                          |
+| `madison-6-locations`               | Madison                 | `5y5geBPe3mM` | $10,000         | part-time, scaling, from-sales, stay-at-home-parent, built-solo, raising-kids, objection-implementation, objection-spouse, icp-stay-at-home-parent, icp-female                                                                                                                                                                         |
+| `mallerie-rouch`                    | Mallorie Rauch          | `io1Jkei-yFs` | $4,000          | couple, family-business, part-time, from-healthcare, kept-the-day-job, with-spouse, with-their-kids, raising-kids, objection-status-quo, objection-implementation, objection-timing, icp-female                                                                                                                                        |
+| `manuel-duval`                      | Manuel Duval            | `-PO--G7fRq4` | $10,500         | part-time, scaling, from-public-safety, kept-the-day-job, built-solo, raising-kids, money-was-tight, objection-diy, objection-roi, objection-status-quo, objection-implementation, icp-investor, icp-military                                                                                                                          |
+| `matt-dix`                          | Matt Dix                | `VrZ-d378Ofo` | $20,000         | career-change, family-business, full-time, scaling, from-sales, from-corporate, quit-the-job, with-spouse, with-their-kids, raising-kids, sole-breadwinner, after-a-failed-business, objection-timing, objection-need-fit, objection-spouse, icp-leaving-w2                                                                            |
+| `matt-morrison`                     | Matt Morrison           | `tfjgFj0BLgI` | $43,000         | part-time, scaling, from-tech, from-sales, kept-the-day-job, built-solo, new-parent, raising-kids, layoff-or-ai-hedge, from-corporate, objection-price, objection-timing, objection-implementation, icp-leaving-w2                                                                                                                     |
+| `michael-d-600k-per-year`           | Michael D               | `U7KKbZHqBvg` | —               | no-experience, career-change, family-business, scaling, from-trades, from-public-safety, already-self-employed, with-their-kids, objection-status-quo, objection-trust, icp-blue-collar, icp-entrepreneur, icp-military                                                                                                                |
+| `musa-sadi`                         | Musa Sadi               | `kb8ryBm6g9k` | $41,000         | career-change, scaling, from-food-hospitality, between-jobs, built-solo, burned-out, objection-timing                                                                                                                                                                                                                                  |
+| `sandy-and-joe`                     | Sandy & Joe             | `IxLBMQH7iYY` | —               | family-business, part-time, from-corporate, with-their-kids, raising-kids, burned-out, after-a-big-move, objection-need-fit, objection-timing, icp-family-biz                                                                                                                                                                          |
+| `shan-25k-per-month`                | Shan                    | `yP4Y_BBAvq4` | $22,000         | no-experience, scaling, couple, after-a-big-move, money-was-tight, objection-need-fit, icp-female                                                                                                                                                                                                                                      |
+| `tim-barnes`                        | Tim Barnes              | `sGgnnwa2ySs` | $90,000         | scaling, full-time, career-change, between-jobs, with-a-business-partner, after-a-failed-business, objection-trust, objection-timing, objection-need-fit, objection-implementation, icp-leaving-w2                                                                                                                                     |
+| `tom-canarino`                      | Tom Canterino           | `8ih4aTXaot8` | $15,000         | scaling, route-acquisition, part-time, already-self-employed, built-solo, layoff-or-ai-hedge, objection-implementation, objection-timing, icp-serial-entrepreneur                                                                                                                                                                      |
+| `tyrone-lewis`                      | Thyrone Lewis           | `co01wsvxJw8` | $12,000         | career-change, no-experience, scaling, from-tech, from-corporate, from-finance, quit-the-job, built-solo, full-time, objection-implementation, objection-diy, objection-timing, icp-leaving-w2                                                                                                                                         |
+| `zach-mingo`                        | Zach Mingo              | `oDYjCdhP_iU` | $180,000        | kept-the-day-job, with-a-business-partner, scaling, raising-kids, icp-entrepreneur, objection-timing, objection-implementation, objection-need-fit                                                                                                                                                                                     |
