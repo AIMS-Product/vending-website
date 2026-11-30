@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { PublicLeadForm } from "@/components/forms/PublicLeadForm";
 import { buildLeadAttribution } from "@/lib/lead-attribution";
+import { CODED_ROUTE_PATHS } from "@/lib/page-builder/coded-route-paths";
 import { newsletterNoticeForPath } from "@/lib/content/lead-magnets";
 import { submitApartmentPopInDownload } from "@/app/qualification-intake/actions";
 
@@ -27,16 +28,18 @@ vi.mock("@/lib/public-rate-limit", async () => {
 
 const path = "/resources/apartment-pop-in-script";
 beforeEach(() => {
-  mocks.intake
-    .mockReset()
-    .mockResolvedValue({
-      leadId: "download-lead",
-      qualificationUrl: "/qualify/never-show",
-    });
+  mocks.intake.mockReset().mockResolvedValue({
+    leadId: "download-lead",
+    qualificationUrl: "/qualify/never-show",
+  });
   mocks.limit.mockReset().mockResolvedValue(true);
 });
 
 describe("apartment script email gate", () => {
+  it("lets the PDF bypass the builder-page existence gate", () => {
+    expect(CODED_ROUTE_PATHS.has(`${path}.pdf`)).toBe(true);
+    expect(CODED_ROUTE_PATHS.has(`${path}-thank-you`)).toBe(true);
+  });
   it("shows only name/email contact fields and the newsletter notice", () => {
     const html = renderToStaticMarkup(
       <PublicLeadForm

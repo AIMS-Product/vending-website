@@ -36,7 +36,7 @@ export default async function ApartmentPopInScriptPage({
             Free apartment location resource
           </p>
           <h1 className="mt-4 max-w-3xl text-[clamp(2.6rem,5vw,4.5rem)] leading-[1.05] font-black uppercase">
-            Start the conversation. Make the amenity matter.
+            Apartment pop-in script
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-700">
             A practical pop-in script for approaching apartment communities with
