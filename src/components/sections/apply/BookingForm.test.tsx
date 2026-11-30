@@ -6,6 +6,7 @@ import { emptyLeadAttribution } from "@/lib/lead-attribution";
 
 // PublicLeadForm calls useRouter(); SSR has no app-router context.
 vi.mock("next/navigation", () => ({
+  usePathname: () => "/contact",
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
 }));
 // The booking action is a "use server" module; the form only needs a reference.

@@ -18,6 +18,7 @@ vi.mock("@/app/qualification-intake/actions", () => ({
 }));
 
 vi.mock("next/navigation", () => ({
+  usePathname: () => "/contact",
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
 }));
 
