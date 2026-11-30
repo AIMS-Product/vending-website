@@ -1,7 +1,7 @@
 # Case study import
 
 Mode: dry-run
-Rows: 29
+Rows: 30
 
 Every row is imported as a **draft**. Revenue figures are self-reported
 by members and have not been audited — check each story before publishing.
@@ -17,6 +17,13 @@ by members and have not been audited — check each story before publishing.
 
 - The transcript's auto-caption misspells his surname as 'Colloj'; corrected to Kolodziej per instruction.
 - The transcript itself mis-transcribes the monthly revenue figure as '$12,000' in Anthony's own line, but Mike Hoffman immediately confirms 'you did 102 grand' and the video title states $102K/month, so $102,000 is used as the sourced figure.
+
+### `brett-tracy` — Brett Tracy
+
+- The YouTube caption track for this video reads as machine-translated English, so quotes are lightly cleaned up from the captions. Check them against the audio before treating them as verbatim.
+- Join date reads as "around October '25" in the captions (October 2025); not stated more precisely.
+- $21K is the month before recording, the first time over $21K. The $40K/month figure is a goal, not a result.
+- "One machine to 30 in 12 months" is his own figure. months_to_result 12 refers to that growth.
 
 ### `david-10k-per-month-side-business` — David
 
@@ -182,6 +189,7 @@ by members and have not been audited — check each story before publishing.
 | ----------------------------------- | ----------------------- | ------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `andy-consulman`                    | Andy Kunselman          | `AqGrp4cw9Is` | $10,000         | career-change, first-location, scaling, from-corporate, quit-the-job, with-a-business-partner, burned-out, full-time, objection-price, objection-spouse, objection-status-quo, objection-trust, icp-entrepreneur, icp-leaving-w2                                                                                                       |
 | `anthony-kolodziej`                 | Anthony Kolodziej       | `fsRX7K_Hg08` | $102,000        | career-change, laid-off, scaling, from-corporate, from-sales, from-real-estate, between-jobs, built-solo, raising-kids, sole-breadwinner, layoff-or-ai-hedge, objection-implementation, objection-roi, objection-spouse, objection-price, objection-trust, icp-leaving-w2, icp-laid-off                                                |
+| `brett-tracy`                       | Brett Tracy             | `2awJZDQbE7c` | $21,000         | with-spouse, family-business, already-self-employed, kept-the-day-job, from-finance, from-healthcare, scaling, icp-entrepreneur, objection-spouse, objection-diy, objection-implementation, objection-roi                                                                                                                              |
 | `david-10k-per-month-side-business` | David                   | `NXVTJ77xcmM` | $10,500         | kept-the-day-job, part-time, built-solo, no-experience, from-corporate, icp-young-professional, objection-implementation, objection-price, objection-roi, objection-timing                                                                                                                                                             |
 | `dj-50k-per-month`                  | DJ                      | `6DKjZDolLhk` | $50,000         | career-change, family-business, scaling, from-finance, from-food-hospitality, kept-the-day-job, after-a-failed-business, objection-diy, objection-price, objection-spouse, icp-laid-off, icp-entrepreneur                                                                                                                              |
 | `erik-and-angelina`                 | Erik & Angelina         | `0vZjvyt9tZA` | $10,000         | couple, with-spouse, laid-off, icp-laid-off, layoff-or-ai-hedge, career-change, from-corporate, no-experience, full-time, scaling, objection-diy, objection-spouse, objection-status-quo, objection-implementation                                                                                                                     |
