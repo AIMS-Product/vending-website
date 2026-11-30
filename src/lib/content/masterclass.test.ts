@@ -44,6 +44,17 @@ describe("parseWebinarStart", () => {
     ).toBe("2026-11-10T18:00:00.000Z");
   });
 
+  it("takes the Central time when the value leads with Eastern (Dec 1 read as 7 PM CT)", () => {
+    expect(
+      parseWebinarStart(
+        "December 1, 2026 at 7:00 PM EST / 6:00 PM CST",
+      )?.toISOString(),
+    ).toBe("2026-12-02T00:00:00.000Z");
+    expect(
+      parseWebinarStart("December 1, 2026 at 7:00 PM ET")?.toISOString(),
+    ).toBe("2026-12-02T00:00:00.000Z");
+  });
+
   it("returns null rather than guessing on text it cannot read", () => {
     expect(parseWebinarStart("next Tuesday")).toBeNull();
     expect(parseWebinarStart("Octember 6, 2026 at 7 PM")).toBeNull();

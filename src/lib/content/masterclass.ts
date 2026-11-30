@@ -717,29 +717,40 @@ const MONTHS = [
  * Reads the GHL date value ("October 6, 2026 Tuesday at 7:30 PM CDT",
  * "September 1, 2026 at 12 PM CST") as an instant in Central Time.
  *
- * The zone suffix is ignored on purpose: the team has written "CST" in
- * September, so the real America/Chicago offset on that date decides.
+ * The Central suffix is not trusted for DST: the team has written "CST" in
+ * September, so the real America/Chicago offset on that date decides. When
+ * the value gives Eastern first ("December 1, 2026 at 7:00 PM EST / 6:00 PM
+ * CST"), the Central time wins; an Eastern-only time is moved back one hour
+ * (Dec 1 shipped an hour late on the page before this).
  * Returns null when the text does not parse; the page then shows the text
  * and no countdown rather than a wrong one.
  */
 export function parseWebinarStart(text: string): Date | null {
-  const match =
-    /([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})\D*?(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i.exec(
-      text,
-    );
-  if (!match) return null;
-  const month = MONTHS.indexOf(match[1].toLowerCase());
+  const date = /([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})/.exec(text);
+  if (!date) return null;
+  const month = MONTHS.indexOf(date[1].toLowerCase());
   if (month < 0) return null;
-  const day = Number(match[2]);
-  const year = Number(match[3]);
-  const hour12 = Number(match[4]) % 12;
-  const hour = match[6].toUpperCase() === "PM" ? hour12 + 12 : hour12;
-  const minute = Number(match[5] ?? 0);
+  const day = Number(date[2]);
+  const year = Number(date[3]);
+  const times = [
+    ...text
+      .slice(date.index + date[0].length)
+      .matchAll(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)\s*([CE])?/gi),
+  ];
+  const time =
+    times.find((t) => t[4]?.toUpperCase() === "C") ??
+    times.find((t) => !t[4]) ??
+    times[0];
+  if (!time) return null;
+  const hour12 = Number(time[1]) % 12;
+  const eastern = time[4]?.toUpperCase() === "E" ? 1 : 0;
+  const hour = (time[3].toUpperCase() === "PM" ? hour12 + 12 : hour12) - eastern;
+  const minute = Number(time[2] ?? 0);
   for (const offsetHours of [5, 6]) {
     const candidate = new Date(
       Date.UTC(year, month, day, hour + offsetHours, minute),
     );
-    if (chicagoHour(candidate) === hour) return candidate;
+    if (chicagoHour(candidate) === (hour + 24) % 24) return candidate;
   }
   return null;
 }
