@@ -582,7 +582,6 @@ const financeLandingContent: PageContent = {
           ),
         ],
       ),
-      ...acceleratorCta("finance_final"),
     ]),
   ],
 };

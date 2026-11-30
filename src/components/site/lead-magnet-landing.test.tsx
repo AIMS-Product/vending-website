@@ -10,6 +10,11 @@ import {
   isLeadMagnetLandingPath,
 } from "@/lib/content/lead-magnet-landing-routes";
 import { hidesChatWidget } from "@/lib/content/booking-funnel-routes";
+import {
+  roadmapLandingPage,
+  financeTemplatesLandingPage,
+  financeTemplatesThankYouPage,
+} from "@/lib/content/lead-magnets";
 import { pickPopup, type Popup } from "@/lib/content/popups";
 
 const route = vi.hoisted(() => ({ path: "/" }));
@@ -133,5 +138,29 @@ describe("privacy policy route source", () => {
     );
     expect(html).toContain('href="/privacy"');
     expect(html).not.toContain("<dialog");
+  });
+});
+
+function navigableContentHrefs(value: unknown): string[] {
+  if (Array.isArray(value)) return value.flatMap(navigableContentHrefs);
+  if (value === null || typeof value !== "object") return [];
+  return Object.entries(value).flatMap(([key, nested]) =>
+    ["href", "ctaHref"].includes(key) && typeof nested === "string" && nested
+      ? [nested]
+      : navigableContentHrefs(nested),
+  );
+}
+
+describe("lead magnet body navigation", () => {
+  it.each([roadmapLandingPage, financeTemplatesLandingPage])(
+    "has no embedded booking/navigation CTA on $route_path",
+    (page) => {
+      expect(navigableContentHrefs(page.published_content)).toEqual([]);
+    },
+  );
+  it("preserves finance thank-you downloads and its existing next steps", () => {
+    expect(
+      navigableContentHrefs(financeTemplatesThankYouPage.published_content),
+    ).toContain("/contact");
   });
 });
