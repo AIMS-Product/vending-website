@@ -20,7 +20,7 @@ export function PrivacyPolicyDisclosure() {
       <dialog
         ref={dialog}
         aria-label="Privacy Policy"
-        className="text-ink m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-xl border border-slate-200 bg-[#f5fbff] p-0 text-left text-base shadow-xl backdrop:bg-slate-950/50 [&_article]:px-6 [&_article]:py-6 [&_article_h1]:text-3xl [&_article_h2]:text-xl"
+        className="text-ink m-auto max-h-[85dvh] w-[calc(100%_-_2rem)] max-w-3xl overflow-y-auto rounded-xl border border-slate-200 bg-[#f5fbff] p-0 text-left text-base shadow-xl backdrop:bg-slate-950/50 [&_article]:px-6 [&_article]:py-6 [&_article_h1]:text-3xl [&_article_h2]:text-xl"
       >
         <div className="sticky top-0 z-10 flex justify-end border-b border-slate-200 bg-[#f5fbff] px-4 py-2">
           <button

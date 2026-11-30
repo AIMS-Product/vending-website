@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { isLeadMagnetLandingPath } from "@/lib/content/lead-magnet-landing-routes";
 import { PrivacyPolicyDisclosure } from "./PrivacyPolicyDisclosure";
 import Link from "next/link";
@@ -702,10 +702,7 @@ export function PublicLeadForm({
       {notice && (
         <p className="text-xs leading-5 font-medium text-slate-500">{notice}</p>
       )}
-      <PrivacyAssurance
-        intent={intent}
-        inPlace={isLeadMagnetLandingPath(attribution.landing_path ?? "")}
-      />
+      <PrivacyAssurance intent={intent} />
     </form>
   );
 }
@@ -981,10 +978,7 @@ function QualificationQuestionsStage({
         />
       )}
 
-      <PrivacyAssurance
-        intent="qualification"
-        inPlace={isLeadMagnetLandingPath(attribution.landing_path ?? "")}
-      />
+      <PrivacyAssurance intent="qualification" />
     </form>
   );
 }
@@ -1140,13 +1134,8 @@ function mergeStoredAttributionIntoFormData(
   }
 }
 
-function PrivacyAssurance({
-  intent,
-  inPlace = false,
-}: {
-  intent: LeadIntent;
-  inPlace?: boolean;
-}) {
+function PrivacyAssurance({ intent }: { intent: LeadIntent }) {
+  const inPlace = isLeadMagnetLandingPath(usePathname() ?? "");
   const lead = privacyLeadCopy[intent];
   return (
     <div className="text-xs leading-5 font-medium text-slate-500">

@@ -62,6 +62,7 @@ describe("focused lead magnet landing pages", () => {
   it.each(LEAD_MAGNET_LANDING_PATHS)(
     "keeps privacy in place with one form submission on %s",
     (path) => {
+      route.path = path;
       const html = renderToStaticMarkup(
         <PublicLeadForm
           action={async () => initialLeadActionState}
@@ -83,11 +84,49 @@ describe("focused lead magnet landing pages", () => {
   );
 
   it("retains the normal privacy link on other forms", () => {
+    route.path = "/contact";
     const html = renderToStaticMarkup(
       <PublicLeadForm
         action={async () => initialLeadActionState}
         attribution={buildLeadAttribution({}, "/contact")}
         idempotencyKey="privacy-test"
+        submitLabel="Send"
+        intent="contact"
+      />,
+    );
+    expect(html).toContain('href="/privacy"');
+    expect(html).not.toContain("<dialog");
+  });
+});
+
+// Acquisition attribution may differ from the page currently rendering.
+describe("privacy policy route source", () => {
+  it("uses the current landing page rather than original acquisition attribution", () => {
+    route.path = "/resources/apartment-pop-in-script";
+    const html = renderToStaticMarkup(
+      <PublicLeadForm
+        action={async () => initialLeadActionState}
+        attribution={buildLeadAttribution({}, "/about")}
+        idempotencyKey="attribution-test"
+        submitLabel="Get the PDF"
+        intent="qualification"
+        nameEmailOnly
+        phoneRequired={false}
+      />,
+    );
+    expect(html).toContain("<dialog");
+    expect(html).not.toContain('href="/privacy"');
+  });
+  it("does not keep the dialog policy after navigating to another page", () => {
+    route.path = "/contact";
+    const html = renderToStaticMarkup(
+      <PublicLeadForm
+        action={async () => initialLeadActionState}
+        attribution={buildLeadAttribution(
+          {},
+          "/resources/apartment-pop-in-script",
+        )}
+        idempotencyKey="attribution-test"
         submitLabel="Send"
         intent="contact"
       />,
