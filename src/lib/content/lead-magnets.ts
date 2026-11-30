@@ -31,7 +31,9 @@ export const ROADMAP_NEWSLETTER_NOTICE =
   "You'll also get The Route, our weekly newsletter. Unsubscribe anytime.";
 
 export function newsletterNoticeForPath(path: string | null | undefined) {
-  return path?.replace(/\/$/, "").toLowerCase() === "/resources/roadmap"
+  const normalized = path?.replace(/\/$/, "").toLowerCase();
+  return normalized === "/resources/roadmap" ||
+    normalized === "/resources/apartment-pop-in-script"
     ? ROADMAP_NEWSLETTER_NOTICE
     : undefined;
 }

@@ -648,6 +648,11 @@ describe("createQualificationIntakeSession", () => {
   it.each([
     ["the roadmap page", { landingPath: "/resources/roadmap" }, true],
     [
+      "the apartment script page",
+      { landingPath: "/resources/apartment-pop-in-script" },
+      true,
+    ],
+    [
       "the roadmap page with a trailing slash",
       { landingPath: "/resources/roadmap/" },
       true,
