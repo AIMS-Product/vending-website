@@ -1,7 +1,9 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { isLeadMagnetLandingPath } from "@/lib/content/lead-magnet-landing-routes";
+import { PrivacyPolicyDisclosure } from "./PrivacyPolicyDisclosure";
 import Link from "next/link";
 import {
   initialLeadActionState,
@@ -1133,18 +1135,23 @@ function mergeStoredAttributionIntoFormData(
 }
 
 function PrivacyAssurance({ intent }: { intent: LeadIntent }) {
+  const inPlace = isLeadMagnetLandingPath(usePathname() ?? "");
   const lead = privacyLeadCopy[intent];
   return (
-    <p className="text-xs leading-5 font-medium text-slate-500">
+    <div className="text-xs leading-5 font-medium text-slate-500">
       {lead}{" "}
-      <Link
-        href="/privacy"
-        className="font-semibold text-slate-700 underline underline-offset-2 hover:text-slate-900"
-      >
-        Privacy Policy
-      </Link>
+      {inPlace ? (
+        <PrivacyPolicyDisclosure />
+      ) : (
+        <Link
+          href="/privacy"
+          className="font-semibold text-slate-700 underline underline-offset-2 hover:text-slate-900"
+        >
+          Privacy Policy
+        </Link>
+      )}
       . We never sell your data.
-    </p>
+    </div>
   );
 }
 

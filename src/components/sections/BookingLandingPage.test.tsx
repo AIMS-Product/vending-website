@@ -6,6 +6,7 @@ import { bookingPages } from "@/lib/content/booking-pages";
 import { emptyLeadAttribution } from "@/lib/lead-attribution";
 
 vi.mock("next/navigation", () => ({
+  usePathname: () => "/contact",
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
 }));
 vi.mock("@/app/booking/actions", () => ({

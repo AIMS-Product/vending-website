@@ -1,3 +1,4 @@
+import { isLeadMagnetLandingPath } from "@/lib/content/lead-magnet-landing-routes";
 import { isMikeBioPath } from "@/lib/routing/mike-bio";
 import { bookingPages } from "./booking-pages";
 import { CONTACT_CLONE_SLUGS } from "./contact-clone-pages";
@@ -130,6 +131,7 @@ export function suppressesChatTeaser(pathname: string): boolean {
  */
 export function hidesChatWidget(pathname: string): boolean {
   return (
+    isLeadMagnetLandingPath(pathname) ||
     isMikeBioPath(pathname) ||
     pathname === "/masterclass" ||
     pathname === "/masterclass-confirmed" ||

@@ -7,6 +7,7 @@ import {
   type CSSProperties,
   type Ref,
 } from "react";
+import { isLeadMagnetLandingPath } from "@/lib/content/lead-magnet-landing-routes";
 import Link from "next/link";
 import { buttonClass } from "@/components/ui/Button";
 import { usePathname } from "next/navigation";
@@ -168,7 +169,7 @@ export function SitePopup({ popups = POPUPS }: { popups?: Popup[] }) {
     };
   }, [visible]);
 
-  if (!visible) return null;
+  if (!visible || isLeadMagnetLandingPath(pathname)) return null;
   const dismiss = () => {
     if (!previewRef.current) emitPopupEvent("popup_dismissed", visible);
     setVisible(null);

@@ -13,6 +13,7 @@ import {
 // itself is covered by resolveLeadSuccessTransition in lead-action-state.test.ts
 // and exercised end-to-end by the Playwright browser gate.
 vi.mock("next/navigation", () => ({
+  usePathname: () => "/contact",
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
 }));
 

@@ -10,7 +10,10 @@ const mocks = vi.hoisted(() => ({
   intake: vi.fn(),
   limit: vi.fn(),
 }));
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/resources/apartment-pop-in-script",
+  useRouter: () => ({ push: vi.fn() }),
+}));
 vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("next/server", () => ({ after: vi.fn() }));
 vi.mock("@/lib/services/qualification-intake", async () => {
