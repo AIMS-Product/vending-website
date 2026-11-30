@@ -13,6 +13,8 @@ import { listSolutionSlugs } from "@/lib/content/solutions";
  */
 export const CODED_ROUTE_PATHS: ReadonlySet<string> = new Set([
   "/newsletter",
+  "/resources/apartment-pop-in-script",
+  "/resources/apartment-pop-in-script-thank-you",
   "/resources/roadmap",
   "/resources/roadmap-thank-you",
   "/resources/finance-templates",

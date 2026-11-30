@@ -112,6 +112,8 @@ type PublicLeadFormProps = {
   // intake service re-checks the policy against the form it actually resolves.
   // Defaults to true: an embed that does not resolve a form keeps asking.
   phoneRequired?: boolean;
+  // Resource download gate: only Name and Email, never booking questions.
+  nameEmailOnly?: boolean;
   // Override the initial action state. Production always uses the idle default;
   // this exists so SSR-rendered tests can exercise the field-error layer.
   initialState?: PublicLeadActionState;
@@ -157,6 +159,7 @@ export function PublicLeadForm({
   inlineQualification = false,
   simpleContact = false,
   phoneRequired = true,
+  nameEmailOnly = false,
   finishAction,
   initialState = initialLeadActionState,
   initialFinishState = initialLeadActionState,
@@ -403,9 +406,11 @@ export function PublicLeadForm({
   // simpleContact forces the lean booking form (name/email/phone only), so it
   // suppresses the city/state/message block and the qualification dropdowns.
   const showQualificationFields =
-    isApply || (!isCompact && !isQualification && !simpleContact);
+    !nameEmailOnly &&
+    (isApply || (!isCompact && !isQualification && !simpleContact));
   const showPhoneField =
-    isQualification || showQualificationFields || simpleContact;
+    !nameEmailOnly &&
+    (isQualification || showQualificationFields || simpleContact);
   // The timeline/invest questions sit alongside the consents only on the
   // one-shot form; the two-stage form holds them back for stage 2.
   const showInlineQuestions = showInlineQualificationFields && !isTwoStage;
@@ -502,7 +507,7 @@ export function PublicLeadForm({
       )}
 
       <div className={cn("grid gap-5", !isCompact && "sm:grid-cols-2")}>
-        {isQualification ? (
+        {isQualification && !nameEmailOnly ? (
           <>
             <TextField
               name="first_name"
