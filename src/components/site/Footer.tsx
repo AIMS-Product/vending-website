@@ -1,5 +1,6 @@
 "use client";
 
+import { isLeadMagnetLandingPath } from "@/lib/content/lead-magnet-landing-routes";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CopyrightLine } from "./CopyrightLine";
@@ -15,6 +16,7 @@ export function Footer() {
   const pathname = usePathname();
 
   if (pathname === "/admin" || pathname.startsWith("/admin/")) return null;
+  if (isLeadMagnetLandingPath(pathname)) return null;
   // The booking funnels and everything after the form render bare (Adam,
   // 2026-09-17): every link in the site footer is a way off a page whose only
   // job is the form, or the calendar that follows it.

@@ -1,3 +1,4 @@
+import { isLeadMagnetLandingPath } from "@/lib/content/lead-magnet-landing-routes";
 /**
  * Per-page popup campaigns, held as typed data (repo rule: all visible copy
  * lives in `src/lib/content/`). One `Popup` shape is consumed by the live
@@ -306,6 +307,7 @@ export function pickPopup(
   popups: Popup[] = POPUPS,
   { preview = false }: { preview?: boolean } = {},
 ): Popup | null {
+  if (isLeadMagnetLandingPath(pathname)) return null;
   return (
     popups.find(
       (popup) => (popup.active || preview) && popupMatchesPath(popup, pathname),

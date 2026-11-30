@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { isLeadMagnetLandingPath } from "@/lib/content/lead-magnet-landing-routes";
 import { cn } from "@/lib/utils";
 import { Wordmark } from "./Wordmark";
 import { CohortBanner } from "./CohortBanner";
@@ -25,6 +26,26 @@ export function Header() {
   // Kept out of isFunnelChromePath on purpose: that also sets the analytics
   // page group, and these stay "legacy_lead" there.
   if (isLegacyLeadPath(pathname)) return null;
+
+  if (isLeadMagnetLandingPath(pathname)) {
+    return (
+      <header className="border-b border-slate-200 bg-[#f5fbff]">
+        <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-4 px-5 py-4 lg:px-10">
+          <Wordmark height={36} eager />
+          <nav aria-label="Resource navigation">
+            <Link
+              href="/case-studies"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center rounded px-2 text-sm font-bold text-[#066a99] underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-[#066a99] focus-visible:ring-offset-2 focus-visible:outline-none"
+            >
+              Case Studies<span className="sr-only"> (opens in a new tab)</span>
+            </Link>
+          </nav>
+        </div>
+      </header>
+    );
+  }
 
   // Resources and News can share an href; only one item may be the current
   // page, so the last match (News on /news) wins.
