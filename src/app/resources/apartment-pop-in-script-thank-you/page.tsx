@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { antonFont } from "@/app/fonts";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 
@@ -9,9 +10,12 @@ export const metadata: Metadata = {
 
 export default function ApartmentPopInScriptThankYouPage() {
   return (
-    <main className="text-ink bg-[#f5fbff] py-20 lg:py-28">
+    <main className={`${antonFont()} text-ink bg-[#f5fbff] py-20 lg:py-28`}>
       <Container className="max-w-3xl">
-        <h1 className="text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.05] font-black uppercase">
+        <h1
+          style={{ fontFamily: "var(--font-anton), sans-serif" }}
+          className="text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.05] font-black uppercase"
+        >
           Your apartment pop-in script is ready.
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-700">

@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { Metadata } from "next";
+import { antonFont } from "@/app/fonts";
 import { submitApartmentPopInDownload } from "@/app/qualification-intake/actions";
 import { PublicLeadForm } from "@/components/forms/PublicLeadForm";
 import { Container } from "@/components/ui/Container";
@@ -29,13 +30,18 @@ export default async function ApartmentPopInScriptPage({
     source_cta_tracking_name: "apartment-pop-in-script-download",
   };
   return (
-    <main className="text-ink overflow-x-hidden bg-[#f5fbff] py-16 lg:py-24">
+    <main
+      className={`${antonFont()} text-ink overflow-x-hidden bg-[#f5fbff] py-16 lg:py-24`}
+    >
       <Container className="grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
           <p className="text-sm font-bold text-[#237cb1]">
             Free apartment location resource
           </p>
-          <h1 className="mt-4 max-w-3xl text-[clamp(2.6rem,5vw,4.5rem)] leading-[1.05] font-black uppercase">
+          <h1
+            style={{ fontFamily: "var(--font-anton), sans-serif" }}
+            className="mt-4 max-w-3xl text-[clamp(2.6rem,5vw,4.5rem)] leading-[1.05] font-black uppercase"
+          >
             Apartment pop-in script
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-700">
