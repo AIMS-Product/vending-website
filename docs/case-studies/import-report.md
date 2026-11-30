@@ -1,7 +1,7 @@
 # Case study import
 
 Mode: dry-run
-Rows: 28
+Rows: 30
 
 Every row is imported as a **draft**. Revenue figures are self-reported
 by members and have not been audited — check each story before publishing.
@@ -17,6 +17,13 @@ by members and have not been audited — check each story before publishing.
 
 - The transcript's auto-caption misspells his surname as 'Colloj'; corrected to Kolodziej per instruction.
 - The transcript itself mis-transcribes the monthly revenue figure as '$12,000' in Anthony's own line, but Mike Hoffman immediately confirms 'you did 102 grand' and the video title states $102K/month, so $102,000 is used as the sourced figure.
+
+### `brett-tracy` — Brett Tracy
+
+- The YouTube caption track for this video reads as machine-translated English, so quotes are lightly cleaned up from the captions. Check them against the audio before treating them as verbatim.
+- Join date reads as "around October '25" in the captions (October 2025); not stated more precisely.
+- $21K is the month before recording, the first time over $21K. The $40K/month figure is a goal, not a result.
+- "One machine to 30 in 12 months" is his own figure. months_to_result 12 refers to that growth.
 
 ### `david-10k-per-month-side-business` — David
 
@@ -47,6 +54,13 @@ by members and have not been audited — check each story before publishing.
 - Specific location types (e.g. apartment, office) were never explicitly named in the transcript beyond 'communities' and 'residents' — left location_types empty rather than guessing.
 - Location count (as distinct from machine count) was never stated separately; only machine_count is sourced.
 - "About a year" and "in less than a year" timing is approximate per the interview framing, not an exact stated number — months_to_result left null.
+
+### `hunter-97k-per-month-denver` — Hunter
+
+- The YouTube caption track for this video reads as machine-translated English, so quotes are lightly cleaned up from the captions. Check them against the audio before treating them as verbatim.
+- Captions give his surname as "Herbstreit" (phonetic, unconfirmed), so the page uses "Hunter" only, as in the request.
+- $97K is revenue for the 30 days before recording (about September 2026). His $1.4M annual forecast is a projection and is left out of the copy.
+- months_to_result 16 = joined April 2025, recorded around August/September 2026, matching the video title.
 
 ### `jason-500-machines` — Jason
 
@@ -175,11 +189,13 @@ by members and have not been audited — check each story before publishing.
 | ----------------------------------- | ----------------------- | ------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `andy-consulman`                    | Andy Kunselman          | `AqGrp4cw9Is` | $10,000         | career-change, first-location, scaling, from-corporate, quit-the-job, with-a-business-partner, burned-out, full-time, objection-price, objection-spouse, objection-status-quo, objection-trust, icp-entrepreneur, icp-leaving-w2                                                                                                       |
 | `anthony-kolodziej`                 | Anthony Kolodziej       | `fsRX7K_Hg08` | $102,000        | career-change, laid-off, scaling, from-corporate, from-sales, from-real-estate, between-jobs, built-solo, raising-kids, sole-breadwinner, layoff-or-ai-hedge, objection-implementation, objection-roi, objection-spouse, objection-price, objection-trust, icp-leaving-w2, icp-laid-off                                                |
+| `brett-tracy`                       | Brett Tracy             | `2awJZDQbE7c` | $21,000         | with-spouse, family-business, already-self-employed, kept-the-day-job, from-finance, from-healthcare, scaling, icp-entrepreneur, objection-spouse, objection-diy, objection-implementation, objection-roi                                                                                                                              |
 | `david-10k-per-month-side-business` | David                   | `NXVTJ77xcmM` | $10,500         | kept-the-day-job, part-time, built-solo, no-experience, from-corporate, icp-young-professional, objection-implementation, objection-price, objection-roi, objection-timing                                                                                                                                                             |
 | `dj-50k-per-month`                  | DJ                      | `6DKjZDolLhk` | $50,000         | career-change, family-business, scaling, from-finance, from-food-hospitality, kept-the-day-job, after-a-failed-business, objection-diy, objection-price, objection-spouse, icp-laid-off, icp-entrepreneur                                                                                                                              |
 | `erik-and-angelina`                 | Erik & Angelina         | `0vZjvyt9tZA` | $10,000         | couple, with-spouse, laid-off, icp-laid-off, layoff-or-ai-hedge, career-change, from-corporate, no-experience, full-time, scaling, objection-diy, objection-spouse, objection-status-quo, objection-implementation                                                                                                                     |
 | `evan-tomahong`                     | Evan Tomahong           | `JKtCeSu6s48` | $7,000          | career-change, no-experience, first-location, from-finance, from-corporate, between-jobs, built-solo, objection-need-fit, objection-status-quo, icp-leaving-w2, icp-young-professional                                                                                                                                                 |
 | `graham-and-katie-parker`           | Graham and Katie Parker | `heSbv_uG734` | $36,000         | couple, family-business, scaling, part-time, from-sales, from-corporate, kept-the-day-job, stay-at-home-parent, with-spouse, with-their-kids, raising-kids, after-a-failed-business, money-was-tight, layoff-or-ai-hedge, objection-trust, objection-implementation, objection-price, objection-spouse, icp-family-biz, icp-leaving-w2 |
+| `hunter-97k-per-month-denver`       | Hunter                  | `HPVHGEWv__E` | $97,000         | quit-the-job, full-time, career-change, from-corporate, from-sales, burned-out, new-parent, family-business, with-a-business-partner, scaling, icp-leaving-w2, objection-spouse, objection-timing, objection-roi, objection-implementation                                                                                             |
 | `jason-500-machines`                | Jason                   | `cGoI8lUHhh0` | —               | career-change, scaling, route-acquisition, couple, from-corporate, kept-the-day-job, quit-the-job, with-spouse, burned-out, objection-spouse, objection-status-quo, icp-leaving-w2, icp-entrepreneur                                                                                                                                   |
 | `javier-zeder`                      | Javier Zeder            | `GO6C25-1mf8` | $8,500          | first-location, part-time, kept-the-day-job, built-solo, recent-grad, objection-need-fit, icp-young-professional, icp-entrepreneur                                                                                                                                                                                                     |
 | `jesse-lee`                         | Jesse Lee               | `MmVigkdyzL4` | —               | career-change, route-acquisition, first-location, from-food-hospitality, from-trades, already-self-employed, built-solo, after-a-failed-business, objection-price, objection-implementation, icp-blue-collar                                                                                                                           |
