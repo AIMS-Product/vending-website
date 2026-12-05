@@ -1,4 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { bookingPages } from "@/lib/content/booking-pages";
+import { buildCalendlyBookingUrl } from "@/lib/content/lead-embed";
+import { buildLeadAttribution } from "@/lib/lead-attribution";
 import {
   classifyEventType,
   mappingReviewState,
@@ -9,6 +12,7 @@ import {
   attributionFor,
   BOOKED_METRICS,
   callsByChannel,
+  creditChannel,
   dayKeyIn,
   readBookedMetric,
   UNATTRIBUTED_LABEL,
@@ -400,6 +404,47 @@ describe("dayKeyIn caching", () => {
     expect(dayKeyIn("not a date", "UTC")).toBeNull();
     expect(dayKeyIn("not a date", "UTC")).toBeNull();
   });
+});
+
+it("credits the Facebook bio handoff and gives the existing Close funnel precedence", () => {
+  const tags = {
+    utm_source: "facebook",
+    utm_medium: "organic",
+    utm_campaign: "vp-facebook-bio",
+    utm_content: "page-bio-v1",
+    utm_term: "book-call",
+  };
+  const page = bookingPages["booking-t5-socials"];
+  const attribution = buildLeadAttribution(tags, page.path);
+  const url = new URL(
+    buildCalendlyBookingUrl(page.calendlyUrl, { attribution }),
+  );
+  for (const [key, value] of Object.entries(tags)) {
+    expect(url.searchParams.get(key)).toBe(value);
+  }
+
+  const invitee = booking({
+    utmSource: url.searchParams.get("utm_source"),
+    utmMedium: url.searchParams.get("utm_medium"),
+  });
+  expect(creditChannel(invitee, new Map(), undefined)).toEqual({
+    key: "facebook",
+    via: "booking-tag",
+  });
+  expect(
+    creditChannel(
+      invitee,
+      new Map([[invitee.inviteeEmail!, "Facebook"]]),
+      undefined,
+    ),
+  ).toEqual({ key: "facebook", via: "close" });
+  expect(
+    creditChannel(
+      invitee,
+      new Map([[invitee.inviteeEmail!, "Instagram"]]),
+      undefined,
+    ),
+  ).toEqual({ key: "instagram", via: "close" });
 });
 
 describe("callsByChannel", () => {

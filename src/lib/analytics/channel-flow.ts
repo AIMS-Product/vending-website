@@ -38,6 +38,7 @@ export type FlowChannelKey =
   | "website"
   | "google-ads"
   | "meta-ads"
+  | "facebook"
   | "email"
   | "social"
   | "reactivation"
@@ -103,6 +104,12 @@ export const FLOW_CHANNELS: readonly FlowChannelDef[] = [
     label: "Meta Ads",
     spine: ["Meta Ads", "Meta"],
     funnels: ["Meta Ads"],
+  },
+  {
+    key: "facebook",
+    label: "Facebook",
+    spine: ["Facebook"],
+    funnels: ["Facebook"],
   },
   {
     key: "email",

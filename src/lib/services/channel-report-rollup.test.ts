@@ -74,7 +74,7 @@ describe("normaliseFacts", () => {
     const result = normaliseFacts([
       fact({ channel: "FaceBook", source: "facebook" }),
     ]);
-    expect(result[0]?.channel).toBe("Meta");
+    expect(result[0]?.channel).toBe("Facebook");
   });
 });
 

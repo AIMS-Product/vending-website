@@ -30,8 +30,8 @@ describe("resolveChannel", () => {
     expect(resolveChannel("  INSTAGRAM  ").channel).toBe("Instagram");
   });
 
-  it("merges Facebook into Meta", () => {
-    expect(resolveChannel("FaceBook").channel).toBe("Meta");
+  it("keeps Facebook and legacy Meta labels distinct", () => {
+    expect(resolveChannel("FaceBook").channel).toBe("Facebook");
     expect(resolveChannel("meta").channel).toBe("Meta");
   });
 
@@ -55,7 +55,7 @@ describe("resolveChannel", () => {
     expect(resolveChannel("l.instagram.com").channel).toBe("Instagram");
     expect(resolveChannel("Youtube.com").channel).toBe("YouTube");
     expect(resolveChannel("t.co").channel).toBe("X");
-    expect(resolveChannel("m.facebook.com").channel).toBe("Meta");
+    expect(resolveChannel("m.facebook.com").channel).toBe("Facebook");
     expect(resolveChannel("bing").channel).toBe("Organic search");
     expect(resolveChannel("us.search.yahoo.com").channel).toBe(
       "Organic search",
@@ -200,7 +200,9 @@ describe("chatbot channel", () => {
 describe("resolveChannel with link-standard sources", () => {
   it("keeps paid platforms apart from their organic namesakes", () => {
     expect(resolveChannel("meta_ads").channel).toBe("Meta Ads");
-    expect(resolveChannel("facebook").channel).toBe("Meta");
+    expect(resolveChannel("facebook", { medium: "organic" }).channel).toBe(
+      "Facebook",
+    );
     expect(resolveChannel("google_ads").channel).toBe("Google Ads");
   });
 

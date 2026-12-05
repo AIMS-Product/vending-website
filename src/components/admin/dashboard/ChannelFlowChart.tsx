@@ -28,6 +28,7 @@ export const FLOW_COLORS: Record<FlowChannelKey, string> = {
   website: "var(--ui-chart-4)",
   "google-ads": "var(--ui-chart-5)",
   "meta-ads": "var(--ui-chart-6)",
+  facebook: "var(--ui-chart-11)",
   email: "var(--ui-chart-7)",
   social: "var(--ui-chart-8)",
   reactivation: "var(--ui-chart-9)",
