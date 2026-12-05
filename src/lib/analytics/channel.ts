@@ -2,8 +2,7 @@
  * Canonical marketing channels for lead attribution.
  *
  * `utm_source` is typed by hand into every link anyone builds, so the stored
- * values fragment: "Instagram" and "instagram" are two rows, "FaceBook" and
- * "meta" are the same platform under two names, and per-person links like
+ * values fragment: "Instagram" and "instagram" are two rows, and per-person links like
  * "mike-ig" hide a third of Instagram's real volume. This module maps the raw
  * value onto one channel plus, where the tag identified a person, who owned
  * the link — so the channel total is honest without losing individual credit.
@@ -122,8 +121,8 @@ const EXACT: Record<string, ChannelRule> = {
   ecosia: { channel: SEARCH_CHANNEL },
 
   meta: { channel: "Meta" },
-  facebook: { channel: "Meta" },
-  fb: { channel: "Meta" },
+  facebook: { channel: "Facebook" },
+  fb: { channel: "Facebook" },
 
   instagram: { channel: "Instagram" },
   ig: { channel: "Instagram" },
@@ -193,8 +192,8 @@ const SUFFIX_CHANNEL: Record<string, string> = {
   linkedin: "LinkedIn",
   yt: "YouTube",
   youtube: "YouTube",
-  fb: "Meta",
-  facebook: "Meta",
+  fb: "Facebook",
+  facebook: "Facebook",
   tt: "TikTok",
   tiktok: "TikTok",
   newsletter: "Newsletter",
@@ -233,9 +232,9 @@ const HOST_CHANNEL: ReadonlyArray<[suffix: string, channel: string]> = [
   ["youtube.com", "YouTube"],
   ["youtu.be", "YouTube"],
   ["instagram.com", "Instagram"],
-  ["facebook.com", "Meta"],
-  ["fb.com", "Meta"],
-  ["messenger.com", "Meta"],
+  ["facebook.com", "Facebook"],
+  ["fb.com", "Facebook"],
+  ["messenger.com", "Facebook"],
   ["linkedin.com", "LinkedIn"],
   ["lnkd.in", "LinkedIn"],
   ["t.co", "X"],

@@ -78,6 +78,13 @@ export const GOAL_CHANNELS: readonly GoalChannel[] = [
     baseline: 51,
   },
   {
+    key: "facebook",
+    label: "Facebook",
+    funnels: ["Facebook"],
+    baseline: null,
+    note: "Organic Facebook has no booked-call target in the current plan.",
+  },
+  {
     key: "marketing-reactivation",
     label: "Marketing Reactivation",
     funnels: ["Reactivation Email"],

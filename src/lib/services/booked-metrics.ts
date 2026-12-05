@@ -553,6 +553,7 @@ const SITE_TO_GOAL: Record<string, string | null> = {
   YouTube: "youtube",
   Webinar: "webinar",
   Instagram: "instagram",
+  Facebook: "facebook",
   "Instagram DM": "instagram",
   Newsletter: "newsletter",
   Website: "website",

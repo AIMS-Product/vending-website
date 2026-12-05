@@ -28,6 +28,26 @@ describe("channel flow", () => {
     expect(flowChannelForSpine("Phcheck")).toBe("other");
   });
 
+  it("accounts for Facebook bookings separately from Meta Ads", () => {
+    const flow = buildChannelFlow({
+      captured: [
+        { channel: "Facebook", count: 2 },
+        { channel: "Meta Ads", count: 4 },
+      ],
+      calls: [
+        call({ leadId: "organic", funnel: "Facebook" }),
+        call({ leadId: "paid", funnel: "Meta Ads" }),
+      ],
+      wins: [],
+    });
+    expect(flow.bands.find((band) => band.key === "facebook")?.values).toEqual([
+      2, 1, 0, 0, 0,
+    ]);
+    expect(flow.bands.find((band) => band.key === "meta-ads")?.values).toEqual([
+      4, 1, 0, 0, 0,
+    ]);
+  });
+
   it("counts recorded stages without inferring one from another", () => {
     const flow = buildChannelFlow({
       captured: [
