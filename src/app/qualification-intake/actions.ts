@@ -25,6 +25,7 @@ import {
   startNewsletterSubscription,
 } from "@/lib/services/newsletter-signup";
 
+import { isLeadMagnetLocalPreview } from "@/lib/content/lead-magnet-local-preview";
 import { LEAD_MAGNET_FORM_ID } from "@/lib/content/lead-magnets";
 
 type CapturedLead = Parameters<typeof notifyQualificationLead>[0];
@@ -507,5 +508,65 @@ export async function submitApartmentPopInDownload(
     };
   } catch (error) {
     return inlineQualificationErrorState(error, "apartment script download");
+  }
+}
+
+/** Location checklist capture: a download/newsletter signup, never a call request. */
+// oxlint-disable-next-line react-doctor/server-auth-actions -- Public resource download capture.
+export async function submitLocationChecklistDownload(
+  _prev: PublicLeadActionState,
+  formData: FormData,
+): Promise<PublicLeadActionState> {
+  if (
+    isLeadMagnetLocalPreview(
+      process.env.NODE_ENV,
+      process.env.LEAD_MAGNET_LOCAL_PREVIEW,
+    )
+  ) {
+    const name = field(formData, "full_name")?.trim();
+    const email = field(formData, "email")?.trim();
+    if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return {
+        status: "error",
+        message: "Enter your name and a valid email address.",
+      };
+    }
+    return {
+      status: "success",
+      message: "Your location checklist is ready.",
+      leadId: "local-preview-location",
+      redirectHref: "/resources/before-you-say-yes-to-a-location-thank-you",
+    };
+  }
+  const h = await headers();
+  const limited = await throttled(h, field(formData, "email"));
+  if (limited) return limited;
+  try {
+    const result = await createQualificationIntakeSession({
+      ...intakeFieldsFromFormData(formData, h),
+      // Identity and subscription eligibility are server-owned, never trusted
+      // from hidden fields. This resource has no phone or qualification step.
+      phone: "",
+      qualificationFormId: LEAD_MAGNET_FORM_ID,
+      sourcePath: "/resources/before-you-say-yes-to-a-location",
+      landingPath: "/resources/before-you-say-yes-to-a-location",
+      sourcePageId: "",
+      sourcePageSlug: "before-you-say-yes-to-a-location",
+      sourceBlockId: "location-checklist-download",
+      sourceCtaTrackingName: "location-checklist-download",
+      completionRedirectPath:
+        "/resources/before-you-say-yes-to-a-location-thank-you",
+      variantKey: "download",
+    });
+    // Reuses the durable Kit/Close outbox. No sales notification or callback.
+    deliverQualificationAnswers();
+    return {
+      status: "success",
+      message: "Your location checklist is ready.",
+      leadId: result.leadId,
+      redirectHref: "/resources/before-you-say-yes-to-a-location-thank-you",
+    };
+  } catch (error) {
+    return inlineQualificationErrorState(error, "location checklist download");
   }
 }
