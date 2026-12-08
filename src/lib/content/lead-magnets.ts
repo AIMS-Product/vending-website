@@ -33,7 +33,8 @@ export const ROADMAP_NEWSLETTER_NOTICE =
 export function newsletterNoticeForPath(path: string | null | undefined) {
   const normalized = path?.replace(/\/$/, "").toLowerCase();
   return normalized === "/resources/roadmap" ||
-    normalized === "/resources/apartment-pop-in-script"
+    normalized === "/resources/apartment-pop-in-script" ||
+    normalized === "/resources/before-you-say-yes-to-a-location"
     ? ROADMAP_NEWSLETTER_NOTICE
     : undefined;
 }

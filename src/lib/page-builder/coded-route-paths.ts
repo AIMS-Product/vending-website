@@ -13,6 +13,11 @@ import { listSolutionSlugs } from "@/lib/content/solutions";
  */
 export const CODED_ROUTE_PATHS: ReadonlySet<string> = new Set([
   "/newsletter",
+  "/resources/before-you-say-yes-to-a-location",
+  "/resources/before-you-say-yes-to-a-location-thank-you",
+  "/resources/before-you-say-yes-to-a-location.pdf",
+  "/resources/before-you-say-yes-to-a-location-cover.png",
+
   "/resources/apartment-pop-in-script",
   // Static resource files under this prefix otherwise hit the builder gate.
   "/resources/apartment-pop-in-script.pdf",

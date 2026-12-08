@@ -1,5 +1,7 @@
 /** Exact coded resource landing pages with a single download goal. */
 export const LEAD_MAGNET_LANDING_PATHS = [
+  "/resources/before-you-say-yes-to-a-location",
+  "/resources/before-you-say-yes-to-a-location-thank-you",
   "/resources/roadmap",
   "/resources/finance-templates",
   "/resources/apartment-pop-in-script",
