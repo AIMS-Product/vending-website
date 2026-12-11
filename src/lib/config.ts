@@ -243,6 +243,7 @@ const envSchema = z.object({
   /** Resend (Svix) signing secret of the email.received webhook, whsec_... */
   RESEND_INBOUND_WEBHOOK_SECRET: optionalTrimmedOptionalEnv,
   CLOSE_FOLLOW_UP_ASSIGNED_TO: optionalTrimmedOptionalEnv,
+  CLOSE_PHONE_MATCH: optionalTrimmedOptionalEnv,
   CLOSE_QUALIFICATION_STATUS_FIELD_ID: optionalTrimmedOptionalEnv,
   CLOSE_VP_SESSION_ID_FIELD_ID: optionalTrimmedOptionalEnv,
   CLOSE_SOURCE_PATH_FIELD_ID: optionalTrimmedOptionalEnv,
@@ -407,6 +408,7 @@ const parsed = envSchema.safeParse({
   CHATBOT_EMAIL_FOLLOWUP_MINUTES: process.env.CHATBOT_EMAIL_FOLLOWUP_MINUTES,
   RESEND_INBOUND_WEBHOOK_SECRET: process.env.RESEND_INBOUND_WEBHOOK_SECRET,
   CLOSE_FOLLOW_UP_ASSIGNED_TO: process.env.CLOSE_FOLLOW_UP_ASSIGNED_TO,
+  CLOSE_PHONE_MATCH: process.env.CLOSE_PHONE_MATCH,
   CLOSE_QUALIFICATION_STATUS_FIELD_ID:
     process.env.CLOSE_QUALIFICATION_STATUS_FIELD_ID,
   CLOSE_VP_SESSION_ID_FIELD_ID: process.env.CLOSE_VP_SESSION_ID_FIELD_ID,
