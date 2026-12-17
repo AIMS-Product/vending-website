@@ -306,6 +306,7 @@ function inlineQualificationFormData(overrides: Record<string, string> = {}) {
   formData.set("landing_path", "/contact");
   formData.set("consent_updates", "true");
   formData.set("consent_contact", "true");
+  formData.set("target_zip", "02108");
   formData.set("timeline", "asap");
   formData.set("invest", "15k_plus");
 
@@ -474,6 +475,17 @@ describe("startInlineQualification", () => {
     });
   });
 
+  it("rejects a missing ZIP before saving the booking lead", async () => {
+    const data = inlineQualificationFormData();
+    data.delete("target_zip");
+    const result = await startInlineQualification(initialLeadActionState, data);
+    expect(result).toMatchObject({
+      status: "error",
+      fieldErrors: { targetZip: expect.any(Array) },
+    });
+    expect(mocks.startInlineQualification).not.toHaveBeenCalled();
+  });
+
   it("captures the contact and both consents, and hands back the session token", async () => {
     const formData = inlineQualificationFormData();
     // Stage 1 never renders the questions, so they are not on the post.
@@ -496,6 +508,7 @@ describe("startInlineQualification", () => {
         fullName: "Jane Buyer",
         email: "jane@example.com",
         phone: "555-0123",
+        targetZip: "02108",
         consentUpdates: true,
         consentContact: true,
         qualificationFormId: "a1b2c3d4-0000-4000-8000-000000000001",

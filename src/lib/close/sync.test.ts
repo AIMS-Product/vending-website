@@ -624,6 +624,7 @@ describe("adminRunCloseSync", () => {
       ],
       leads: [
         makeLead({
+          metadata: { target_zip: "02108" },
           close_lead_id: "lead_close_1",
           close_contact_id: "cont_close_1",
         }),
@@ -676,6 +677,7 @@ describe("adminRunCloseSync", () => {
     );
     expect(JSON.parse(fetchMock.mock.calls[2]?.[1]?.body as string)).toEqual({
       "custom.cf_gclid": "gclid-123",
+      "custom.cf_RHOu8pmE8dz4IfjsKo4uqeMjp1pxuOoKPWBZptEAE6H": "02108",
       "custom.cf_campaign": "camp-123",
       "custom.cf_ad_group": "group-123",
       "custom.cf_ad": "ad-123",
@@ -1497,6 +1499,7 @@ describe("adminRunCloseSync", () => {
 
   it("creates a Close lead/contact when no existing match is found", async () => {
     const fake = buildClient({
+      leads: [makeLead({ metadata: { target_zip: "02108" } })],
       events: [
         makeEvent({
           payload: {
@@ -1571,6 +1574,7 @@ describe("adminRunCloseSync", () => {
       expect.objectContaining({
         name: "Jane Buyer",
         "custom.cf_vp_session": "vp-session-1",
+        "custom.cf_RHOu8pmE8dz4IfjsKo4uqeMjp1pxuOoKPWBZptEAE6H": "02108",
         "custom.cf_landing_path": "/apply",
         "custom.cf_first_landing": "/resources/start-vending",
         "custom.cf_latest_landing": "/apply",

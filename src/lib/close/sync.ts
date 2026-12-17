@@ -1,4 +1,5 @@
 import "server-only";
+import { targetZipFields } from "@/lib/booking/booking-fields";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { writeChatbotEngagementNote } from "@/lib/chatbot/close-engagement-note";
@@ -1291,7 +1292,10 @@ function sourceCustomFields(
   const attribution = objectAt(event.payload, "attribution");
   const values = sourceAttributionValues(attribution, lead);
   return {
-    lead: closeCustomFieldPayload(values, closeConfig.customFields),
+    lead: {
+      ...closeCustomFieldPayload(values, closeConfig.customFields),
+      ...targetZipFields(lead?.metadata),
+    },
     contact: closeContactAttributionPayload(values, closeConfig.customFields),
   };
 }

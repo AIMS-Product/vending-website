@@ -109,6 +109,7 @@ type PublicLeadFormProps = {
   // with intent="contact" (validates name+email only) and bookingRedirectUrl so
   // the lead is captured with UTM attribution and then handed to Calendly.
   simpleContact?: boolean;
+  bookingFields?: boolean;
   // Mirrors the resolved qualification form's `contactPhoneRequired` so the
   // input renders as optional when the form says so. Presentation only — the
   // intake service re-checks the policy against the form it actually resolves.
@@ -160,6 +161,7 @@ export function PublicLeadForm({
   bookingEmbedUrl,
   inlineQualification = false,
   simpleContact = false,
+  bookingFields = false,
   phoneRequired = true,
   nameEmailOnly = false,
   finishAction,
@@ -195,6 +197,14 @@ export function PublicLeadForm({
       const last = readTrimmed(formData, "last_name");
       const combined = [first, last].filter(Boolean).join(" ");
       if (combined) formData.set("full_name", combined);
+    }
+    // Unchecked checkboxes are omitted by browsers. Clear a previous opt-in on retry.
+    if (
+      bookingFields &&
+      !inlineQualification &&
+      !formData.has("consent_contact")
+    ) {
+      formData.set("consent_contact", "false");
     }
     setSubmittedValues((previous) => mergeSubmitted(previous, formData));
     return dispatch(formData);
@@ -405,7 +415,7 @@ export function PublicLeadForm({
 
   const isApply = intent === "apply";
   const isCompact = layout === "compact";
-  // simpleContact forces the lean booking form (name/email/phone only), so it
+  // simpleContact forces the short booking form, so it
   // suppresses the city/state/message block and the qualification dropdowns.
   const showQualificationFields =
     !nameEmailOnly &&
@@ -416,6 +426,45 @@ export function PublicLeadForm({
   // The timeline/invest questions sit alongside the consents only on the
   // one-shot form; the two-stage form holds them back for stage 2.
   const showInlineQuestions = showInlineQualificationFields && !isTwoStage;
+
+  const bookingInputs = bookingFields && (
+    <>
+      <div className="space-y-2 sm:col-span-2">
+        <FieldLabel htmlFor="lead-target_zip" required>
+          Target ZIP Code
+        </FieldLabel>
+        <input
+          id="lead-target_zip"
+          name="target_zip"
+          type="text"
+          inputMode="numeric"
+          autoComplete="off"
+          pattern="[0-9]{5}"
+          maxLength={5}
+          required
+          defaultValue={submittedValues.target_zip ?? ""}
+          aria-invalid={Boolean(errors?.targetZip)}
+          placeholder="Where do you want your machines?"
+          aria-describedby={errors?.targetZip ? "lead-target_zip-error" : undefined}
+          className={cn(
+            fieldClass,
+            "px-2 sm:px-4 placeholder:text-[13px] placeholder:font-normal placeholder:text-slate-500 sm:placeholder:text-sm",
+            errors?.targetZip && fieldErrorClass,
+          )}
+        />
+        <FieldError id="lead-target_zip-error" error={errors?.targetZip?.[0]} />
+      </div>
+      {!showInlineQualificationFields && (
+        <CheckboxField
+          name={VP_QUESTION_IDS.consentContact}
+          errorKey="consent_contact"
+          label={VP_CONSENT_CONTACT_LABEL}
+          errors={errors}
+          values={submittedValues}
+        />
+      )}
+    </>
+  );
 
   if (bookingHref) {
     return <BookingRedirectPanel />;
@@ -552,7 +601,7 @@ export function PublicLeadForm({
           values={submittedValues}
         />
         {showPhoneField && (
-          // On the three-field booking form Phone would otherwise sit alone at
+          // On the social booking form Phone would otherwise sit alone at
           // half width under Name + Email; it takes the whole row instead.
           <div className={cn(simpleContact && "sm:col-span-2")}>
             <TextField
@@ -569,6 +618,7 @@ export function PublicLeadForm({
             />
           </div>
         )}
+        {!isApply && bookingInputs}
         {showInlineQualificationFields && (
           <>
             <CheckboxField
@@ -626,6 +676,7 @@ export function PublicLeadForm({
               values={submittedValues}
               options={US_STATES}
             />
+            {isApply && bookingInputs}
             {isApply && (
               <>
                 <SelectField

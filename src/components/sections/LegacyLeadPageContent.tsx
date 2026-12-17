@@ -167,6 +167,7 @@ export function LegacyLeadPageContent({
               />
             ) : (
               <PublicLeadForm
+                bookingFields
                 action={action}
                 attribution={attribution}
                 idempotencyKey={idempotencyKey}

@@ -14,7 +14,7 @@ type BookingFormProps = {
 
 // The "Book Your Call" card for the social-ad booking pages, rendered in the
 // hero's right column (Adam, 2026-09-17). Same panel as the qualification quiz,
-// but it holds the simplified contact form (name/email/phone only) and, on
+// but it holds the short form with target ZIP and optional call/text consent and, on
 // submit, swaps in the page's Calendly instead of scoring or routing.
 export function BookingForm({
   attribution,
@@ -24,6 +24,7 @@ export function BookingForm({
   return (
     <HeroFormPanel>
       <PublicLeadForm
+        bookingFields
         action={submitBookingLead}
         attribution={attribution}
         bookingEmbedUrl={calendlyUrl}
