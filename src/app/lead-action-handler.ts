@@ -1,4 +1,5 @@
 import "server-only";
+import { bookingMetadata, readBookingZip, zipError } from "@/lib/booking/booking-fields";
 
 import { headers } from "next/headers";
 import {
@@ -22,6 +23,7 @@ const successMessages: Record<SubmitLeadInput["formType"], string> = {
 export async function submitPublicLeadAction(
   formType: SubmitLeadInput["formType"],
   formData: FormData,
+  booking = false,
 ): Promise<PublicLeadActionState> {
   const h = await headers();
 
@@ -37,7 +39,12 @@ export async function submitPublicLeadAction(
   }
 
   try {
+    const zip = booking ? readBookingZip(formData) : null;
+    if (booking && !zip) return zipError;
     const result = await submitLead({
+      ...(zip && formType !== "newsletter"
+        ? { metadata: bookingMetadata(formData, zip, formType, h, requestIp(h)) }
+        : {}),
       formType,
       idempotencyKey: field(formData, "idempotency_key"),
       fullName: field(formData, "full_name"),

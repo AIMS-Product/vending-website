@@ -54,6 +54,7 @@ export type CreateQualificationIntakeInput = LeadSourceInputFields & {
   fullName: unknown;
   email: unknown;
   phone: unknown;
+  targetZip?: string;
   qualificationFormId?: unknown;
   qualificationFormVersionId?: unknown;
   completionRedirectPath?: unknown;
@@ -109,6 +110,7 @@ const intakeInputSchema = z.object({
   // known after this schema has parsed the raw input. Parse it as optional
   // here, then enforce the resolved form's policy in `assertPhonePolicy`.
   phone: optionalText("Phone", 60),
+  targetZip: z.string().regex(/^[0-9]{5}$/).optional(),
   qualificationFormId: optionalText("Qualification form", 80),
   qualificationFormVersionId: optionalText("Qualification form version", 80),
   completionRedirectPath: optionalText("Completion redirect", 500),
@@ -434,6 +436,7 @@ async function insertQualificationLead(
     } satisfies Json,
     metadata: {
       qualification_intake: true,
+      ...(intake.targetZip ? { target_zip: intake.targetZip } : {}),
       completion_redirect_path: intake.completionRedirectPath,
       experiment_key: intake.experimentKey,
       variant_key: intake.variantKey,

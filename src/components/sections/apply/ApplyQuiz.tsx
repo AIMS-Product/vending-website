@@ -32,6 +32,7 @@ export function ApplyQuiz({
   return (
     <HeroFormPanel>
       <PublicLeadForm
+        bookingFields
         action={startInlineQualification}
         finishAction={finishInlineQualification}
         attribution={attribution}

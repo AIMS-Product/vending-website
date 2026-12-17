@@ -20,6 +20,7 @@ const FIELD_DESCRIPTORS: ReadonlyArray<{
   { errorKey: "fullName", name: "full_name", label: "Name" },
   { errorKey: "email", name: "email", label: "Email" },
   { errorKey: "phone", name: "phone", label: "Phone" },
+  { errorKey: "targetZip", name: "target_zip", label: "Target ZIP Code" },
   // Shared by the inline qualification funnel's two required consents.
   {
     errorKey: "consent_updates",

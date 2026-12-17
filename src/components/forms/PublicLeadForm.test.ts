@@ -760,3 +760,38 @@ describe("PublicLeadForm", () => {
     expect(html).not.toContain("Message sent");
   });
 });
+
+describe("booking form fields", () => {
+  it.each(["apply", "contact", "qualification"] as const)(
+    "renders ZIP and one call checkbox for %s",
+    (intent) => {
+      const main = intent === "qualification";
+      const html = renderToStaticMarkup(
+        createElement(PublicLeadForm, {
+          action,
+          attribution,
+          intent,
+          bookingFields: true,
+          simpleContact: intent === "contact",
+          inlineQualification: main,
+          finishAction: main ? action : undefined,
+          idempotencyKey: "booking-review",
+          submitLabel: "Submit",
+        }),
+      );
+      expect(html).toContain('placeholder="Where do you want your machines?"');
+      expect(html).not.toContain("target-zip-hint");
+      expect(html.match(/name="target_zip"/g)).toHaveLength(1);
+      expect(html.match(/name="consent_contact"/g)).toHaveLength(1);
+      expect(html.includes('name="consent_updates"')).toBe(main);
+      expect(
+        html
+          .match(/<input[^>]*name="consent_contact"[^>]*>/)?.[0]
+          ?.includes("required"),
+      ).toBe(main);
+      expect(html.match(/<input[^>]*name="target_zip"[^>]*>/)?.[0]).toContain(
+        "required",
+      );
+    },
+  );
+});

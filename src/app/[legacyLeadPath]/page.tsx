@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageTitle } from "@/lib/metadata-titles";
 import { randomUUID } from "node:crypto";
 import { notFound } from "next/navigation";
-import { submitApplicationLead } from "@/app/apply/actions";
+import { submitBookingApplication } from "@/app/booking/actions";
 import { LegacyLeadPageContent } from "@/components/sections/LegacyLeadPageContent";
 import {
   getLegacyLeadRoute,
@@ -56,7 +56,7 @@ export default async function LegacyLeadPage({
 
   return (
     <LegacyLeadPageContent
-      action={submitApplicationLead}
+      action={submitBookingApplication}
       attribution={attribution}
       idempotencyKey={randomUUID()}
       route={route}

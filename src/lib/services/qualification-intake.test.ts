@@ -446,6 +446,7 @@ describe("createQualificationIntakeSession", () => {
         fullName: " New Buyer ",
         email: "BUYER@example.com",
         phone: " 555-0123 ",
+        targetZip: "02108",
         vpSessionId: "vp-session-1",
         sourcePath: "/resources/start-vending",
         landingPath: "/start-vending",
@@ -520,6 +521,7 @@ describe("createQualificationIntakeSession", () => {
       close_sync_status: "pending",
       close_sync_next_retry_at: "2026-06-17T09:00:00.000Z",
       metadata: expect.objectContaining({
+        target_zip: "02108",
         attribution_session: expect.objectContaining({
           vp_session_id: "vp-session-1",
           first_landing_path: "/resources/start-vending",

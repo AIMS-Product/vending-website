@@ -1,5 +1,6 @@
 "use server";
 
+import { readBookingZip, zipError } from "@/lib/booking/booking-fields";
 import { headers } from "next/headers";
 import { after } from "next/server";
 import type { PublicLeadActionState } from "@/app/lead-action-state";
@@ -227,7 +228,10 @@ export async function startInlineQualification(
   if (limited) return limited;
 
   try {
+    const targetZip = readBookingZip(formData);
+    if (!targetZip) return zipError;
     const result = await startInlineQualificationOrchestrator({
+      targetZip,
       ...intakeFieldsFromFormData(formData, h),
       consentUpdates: field(formData, "consent_updates") === "true",
       consentContact: field(formData, "consent_contact") === "true",
